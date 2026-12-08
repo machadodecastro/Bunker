@@ -1,0 +1,157 @@
+{
+   "name": "bunker",
+    "displayName": "Bunker - Private AI Coding Assistant",
+    "description": "Free, local and privacy-first AI coding assistant powered by Ollama. Generate, edit and understand source code without cloud inference or token fees.",
+    "version": "0.1.2",
+    "publisher": "machadodecastro",
+    "license": "MIT",
+    "icon": "media/icon.png",
+    "author": {
+        "name": "Igor Machado de Castro"
+    },
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "categories": [
+        "AI",
+        "Machine Learning",
+        "Programming Languages",
+        "Other"
+    ],
+    "keywords": [
+        "ollama",
+        "ai",
+        "coding",
+        "local",
+        "offline",
+        "privacy",
+        "llm",
+        "assistant",
+        "copilot",
+        "bunker"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/machadodecastro/Bunker.git"
+    },
+    "homepage": "https://github.com/machadodecastro/Bunker",
+    "bugs": {
+        "url": "https://github.com/machadodecastro/Bunker/issues"
+    },
+    "galleryBanner": {
+        "color": "#101B18",
+        "theme": "dark"
+    },
+    "categories": [
+    "Other",
+    "Machine Learning"
+  ],
+  "main": "./src/extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:bunker.chat",
+    "onCommand:bunker.open",
+    "onCommand:bunker.start",
+    "onCommand:bunker.install",
+    "onCommand:bunker.edit"
+  ],
+  "icon": "media/icon.png",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "bunker",
+          "title": "Bunker",
+          "icon": "media/bunker.svg"
+        }
+      ]
+    },
+    "views": {
+      "bunker": [
+        {
+          "type": "webview",
+          "id": "bunker.chat",
+          "name": "Bunker AI"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "bunker.open",
+        "title": "Bunker: Open Assistant"
+      },
+      {
+        "command": "bunker.start",
+        "title": "Bunker: Start Local Ollama"
+      },
+      {
+        "command": "bunker.install",
+        "title": "Bunker: Install Ollama"
+      },
+      {
+        "command": "bunker.edit",
+        "title": "Bunker: Edit Selection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "bunker.edit",
+          "when": "editorTextFocus && resourceScheme == file",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Bunker",
+      "properties": {
+        "bunker.model": {
+          "type": "string",
+          "default": "qwen2.5-coder:7b",
+          "description": "Local model tag"
+        },
+        "bunker.contextLength": {
+          "type": "number",
+          "default": 2048,
+          "minimum": 1024,
+          "maximum": 32768,
+          "description": "Context window for automatic Ollama CPU/GPU placement. Smaller values reduce memory pressure.",
+          "scope": "application",
+          "enum": [
+            1024,
+            2048,
+            4096,
+            8192,
+            16384,
+            32768
+          ]
+        },
+        "bunker.executable": {
+          "type": "string",
+          "default": "ollama",
+          "description": "Path to Ollama executable",
+          "scope": "application"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "compile": "node --check src/extension.js && node --check src/ollama.js && node --check src/policy.js && node --check media/main.js",
+    "package": "npx @vscode/vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.6.0"
+  }
+}

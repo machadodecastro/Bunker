@@ -1,0 +1,6 @@
+.vscode/**
+.github/**
+test/**
+TESTING.md
+.gitignore
+*.vsix
